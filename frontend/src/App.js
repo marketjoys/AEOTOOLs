@@ -33,7 +33,10 @@ import {
   CheckIcon,
   CopyIcon,
   RefreshCwIcon,
-  SparklesIcon
+  SparklesIcon,
+  BookOpenIcon,
+  TrendingUpIcon,
+  TargetIcon
 } from 'lucide-react';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
