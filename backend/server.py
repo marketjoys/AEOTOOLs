@@ -17,7 +17,7 @@ from groq import Groq
 from openai import OpenAI
 import requests
 from bs4 import BeautifulSoup
-import PyPDF2
+import pypdf as PyPDF2
 import docx
 import markdown
 import io
