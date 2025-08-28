@@ -42,6 +42,250 @@ import {
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
+// SEO Guide Component
+const SEOGuide = () => {
+  const [currentStep, setCurrentStep] = useState(0);
+  
+  const seoSteps = [
+    {
+      title: "1. Analyze Your Generated Content",
+      description: "Review the AI-generated content structure and key elements",
+      details: [
+        "✅ Check if the main question is answered in the first 2-3 sentences",
+        "✅ Verify that headings (H2, H3) are properly structured", 
+        "✅ Ensure FAQ sections address common user queries",
+        "✅ Confirm entity coverage matches your target keywords"
+      ],
+      actionable: "Use the 'Generated Content' section to review structure and readability."
+    },
+    {
+      title: "2. Implement Schema Markup",
+      description: "Add the generated JSON-LD schema to your webpage",
+      details: [
+        "✅ Copy the Schema Markup from your results",
+        "✅ Paste it in the <head> section of your HTML page",
+        "✅ Test with Google's Rich Results Test tool",
+        "✅ Validate schema syntax using Schema.org validator"
+      ],
+      actionable: "Copy schema from 'Schema Markup' section and add to your site's <head>."
+    },
+    {
+      title: "3. Optimize FAQ Structure",
+      description: "Implement FAQ schema for enhanced search visibility",
+      details: [
+        "✅ Use the generated FAQ pairs on your page",
+        "✅ Format as expandable accordions for better UX",
+        "✅ Ensure questions match actual user search queries",
+        "✅ Keep answers concise (2-3 sentences maximum)"
+      ],
+      actionable: "Copy FAQ structure and implement as HTML accordion or list format."
+    },
+    {
+      title: "4. Apply SEO Suggestions",
+      description: "Implement the AI-generated SEO recommendations",
+      details: [
+        "✅ Follow each suggestion in the 'SEO Suggestions' section",
+        "✅ Add internal links to related content on your site",
+        "✅ Optimize meta title and description",
+        "✅ Include target keywords naturally in content"
+      ],
+      actionable: "Review and implement each suggestion from the 'SEO Suggestions' list."
+    },
+    {
+      title: "5. Enhance with Key Entities",
+      description: "Ensure comprehensive coverage of related topics",
+      details: [
+        "✅ Review the 'Key Entities & Keywords' section",
+        "✅ Add missing entities naturally throughout your content",
+        "✅ Create internal links to pages covering these entities",
+        "✅ Use entities in image alt text and captions"
+      ],
+      actionable: "Use entities list to enhance content depth and topical authority."
+    },
+    {
+      title: "6. Content Publishing Strategy",
+      description: "Deploy your AEO-optimized content effectively",
+      details: [
+        "✅ Publish content on your primary domain first",
+        "✅ Create variations for Medium, LinkedIn, and industry forums",
+        "✅ Build internal links from existing content",
+        "✅ Submit updated sitemap to search engines"
+      ],
+      actionable: "Follow a strategic publishing sequence across multiple platforms."
+    },
+    {
+      title: "7. Monitor & Optimize",
+      description: "Track performance and make data-driven improvements",
+      details: [
+        "✅ Set up Google Search Console monitoring",
+        "✅ Track featured snippet opportunities",
+        "✅ Monitor FAQ rich results appearance",
+        "✅ A/B test different content variations"
+      ],
+      actionable: "Use analytics tools to measure AEO performance and iterate."
+    }
+  ];
+
+  return (
+    <div className="space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <BookOpenIcon className="w-6 h-6" />
+            Step-by-Step SEO Implementation Guide
+          </CardTitle>
+          <CardDescription>
+            Follow these steps to maximize the SEO impact of your generated content
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-sm font-medium">Progress</span>
+              <span className="text-sm text-gray-600">{currentStep + 1} of {seoSteps.length}</span>
+            </div>
+            <Progress value={((currentStep + 1) / seoSteps.length) * 100} className="h-2" />
+          </div>
+          
+          {/* Step Navigation */}
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2 mb-6">
+            {seoSteps.map((step, index) => (
+              <Button
+                key={index}
+                variant={index === currentStep ? "default" : "outline"}
+                size="sm"
+                onClick={() => setCurrentStep(index)}
+                className={`text-xs h-8 ${index <= currentStep ? 'opacity-100' : 'opacity-50'}`}
+              >
+                Step {index + 1}
+              </Button>
+            ))}
+          </div>
+
+          {/* Current Step Content */}
+          <Card className="border-2 border-blue-200">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-lg text-blue-700">
+                {seoSteps[currentStep].title}
+              </CardTitle>
+              <CardDescription className="text-base">
+                {seoSteps[currentStep].description}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                {seoSteps[currentStep].details.map((detail, index) => (
+                  <div key={index} className="flex items-start gap-2">
+                    <CheckIcon className="w-4 h-4 mt-0.5 text-green-500 flex-shrink-0" />
+                    <span className="text-sm">{detail}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h4 className="font-semibold text-blue-800 mb-2">💡 Action Required:</h4>
+                <p className="text-blue-700 text-sm">{seoSteps[currentStep].actionable}</p>
+              </div>
+
+              <div className="flex justify-between pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => setCurrentStep(Math.max(0, currentStep - 1))}
+                  disabled={currentStep === 0}
+                >
+                  Previous Step
+                </Button>
+                <Button
+                  onClick={() => setCurrentStep(Math.min(seoSteps.length - 1, currentStep + 1))}
+                  disabled={currentStep === seoSteps.length - 1}
+                  className="bg-gradient-to-r from-blue-600 to-purple-600"
+                >
+                  Next Step
+                  <ChevronRightIcon className="w-4 h-4 ml-1" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Quick Reference Card */}
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <TrendingUpIcon className="w-5 h-5" />
+                Quick Reference Checklist
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h4 className="font-semibold mb-3 flex items-center gap-2">
+                    <TargetIcon className="w-4 h-4" />
+                    Technical SEO:
+                  </h4>
+                  <ul className="text-sm space-y-2 text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Add JSON-LD schema to &lt;head&gt;
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Optimize page load speed
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Ensure mobile responsiveness
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Create XML sitemap entry
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="font-semibold mb-3 flex items-center gap-2">
+                    <FileTextIcon className="w-4 h-4" />
+                    Content SEO:
+                  </h4>
+                  <ul className="text-sm space-y-2 text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Answer questions in first paragraph
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Use structured headings (H1, H2, H3)
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Implement FAQ sections
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckIcon className="w-3 h-3 mt-1 text-green-500 flex-shrink-0" />
+                      Add internal/external links
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <Separator className="my-4" />
+              
+              <div className="bg-gradient-to-r from-yellow-50 to-orange-50 border border-yellow-200 rounded-lg p-4">
+                <h4 className="font-semibold text-yellow-800 mb-2">🚀 Pro Tips for Maximum Impact:</h4>
+                <ul className="text-sm text-yellow-700 space-y-1">
+                  <li>• Test your schema markup with Google's Rich Results Test before publishing</li>
+                  <li>• Monitor Google Search Console for featured snippet opportunities</li>
+                  <li>• Create topic clusters linking to your AEO-optimized content</li>
+                  <li>• Update content regularly based on performance analytics</li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+
 // Content Generator Component
 const ContentGenerator = ({ onContentGenerated }) => {
   const [formData, setFormData] = useState({
