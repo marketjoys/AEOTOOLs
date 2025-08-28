@@ -814,6 +814,10 @@ const Dashboard = () => {
               </Card>
             )}
           </TabsContent>
+
+          <TabsContent value="seo-guide" className="space-y-6">
+            <SEOGuide />
+          </TabsContent>
         </Tabs>
       </div>
 
