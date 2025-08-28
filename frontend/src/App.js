@@ -807,9 +807,19 @@ const ContentDisplay = ({ content, onNavigateToGuide }) => {
   );
 };
 
-// SEO Guide Component
-const SEOGuide = () => {
-  const [currentStep, setCurrentStep] = useState(0);
+// Main Dashboard Component
+const Dashboard = () => {
+  const [generatedContent, setGeneratedContent] = useState(null);
+  const [activeTab, setActiveTab] = useState("generate");
+
+  const handleContentGenerated = (content) => {
+    setGeneratedContent(content);
+    // Auto-redirect to Results tab with smooth transition
+    toast.success('Content generated successfully! Redirecting to results...');
+    setTimeout(() => {
+      setActiveTab("results");
+    }, 1000);
+  };
 
   const handleNavigateToGuide = () => {
     setActiveTab("seo-guide");
