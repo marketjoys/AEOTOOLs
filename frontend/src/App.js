@@ -779,11 +779,12 @@ const Dashboard = () => {
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-4 mb-8">
+          <TabsList className="grid w-full grid-cols-5 mb-8">
             <TabsTrigger value="generate" data-tab="generate">Generate</TabsTrigger>
             <TabsTrigger value="scrape" data-tab="scrape">Scrape URL</TabsTrigger>
             <TabsTrigger value="upload" data-tab="upload">Upload File</TabsTrigger>
             <TabsTrigger value="results" data-tab="results">Results</TabsTrigger>
+            <TabsTrigger value="seo-guide" data-tab="seo-guide">SEO Guide</TabsTrigger>
           </TabsList>
 
           <TabsContent value="generate" className="space-y-6">
