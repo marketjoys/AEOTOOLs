@@ -828,7 +828,7 @@ const Dashboard = () => {
 
           <TabsContent value="results" className="space-y-6">
             {generatedContent ? (
-              <ContentDisplay content={generatedContent} />
+              <ContentDisplay content={generatedContent} onNavigateToGuide={handleNavigateToGuide} />
             ) : (
               <Card>
                 <CardContent className="flex flex-col items-center justify-center py-12">
