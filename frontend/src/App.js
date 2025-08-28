@@ -353,7 +353,7 @@ const FileUploader = ({ onContentGenerated }) => {
 };
 
 // Content Display Component
-const ContentDisplay = ({ content }) => {
+const ContentDisplay = ({ content, onNavigateToGuide }) => {
   const [copiedSection, setCopiedSection] = useState(null);
 
   const copyToClipboard = async (text, section) => {
@@ -371,6 +371,28 @@ const ContentDisplay = ({ content }) => {
 
   return (
     <div className="space-y-6">
+      {/* Action Banner */}
+      <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-green-800 mb-2">
+                🎉 Content Generated Successfully!
+              </h3>
+              <p className="text-green-700 mb-3">
+                Your AEO-optimized content is ready. Follow our step-by-step guide to maximize SEO impact.
+              </p>
+            </div>
+            <Button
+              onClick={() => onNavigateToGuide()}
+              className="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white"
+            >
+              <SearchIcon className="w-4 h-4 mr-2" />
+              View SEO Guide
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
       {/* Generated Content */}
       {content.content && (
         <Card>
