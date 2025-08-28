@@ -90,8 +90,7 @@ def generate_schema_markup(content_type: str, title: str, content: str, faqs: Li
     }
     
     if faqs and len(faqs) > 0:
-        faq_schema = {
-            "@context": "https://schema.org",
+        base_schema["faqPage"] = {
             "@type": "FAQPage",
             "mainEntity": [
                 {
@@ -104,7 +103,6 @@ def generate_schema_markup(content_type: str, title: str, content: str, faqs: Li
                 } for faq in faqs
             ]
         }
-        return [base_schema, faq_schema]
     
     return base_schema
 
