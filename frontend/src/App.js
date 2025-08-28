@@ -773,6 +773,11 @@ const Dashboard = () => {
     }, 1000);
   };
 
+  const handleNavigateToGuide = () => {
+    setActiveTab("seo-guide");
+    toast.success('Navigating to SEO Guide...');
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       {/* Header */}
